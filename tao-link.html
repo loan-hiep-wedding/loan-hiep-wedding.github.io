@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tạo link thiệp · Loan & Hiệp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ruou:#6B1424;--ruou-dam:#45121A;--kem:#F6F0E6;--kem-dam:#EDE3D3;--chu:#3A2A24;--phu:#7A665C;--ke:#DCCFBE;--xanh:#2F5D46}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kem);color:var(--chu);font:18px/1.5 "EB Garamond",Georgia,serif}
+.khung{max-width:520px;margin:0 auto;padding:28px 18px 60px}
+h1{font:500 26px/1.2 "Playfair Display",serif;color:var(--ruou);margin:0 0 4px;text-align:center}
+.nho{font-size:15px;color:var(--phu)}
+.giua{text-align:center}
+.the{background:#FFFCF7;border:1px solid var(--ke);border-radius:14px;padding:18px;margin-top:18px}
+label.nhan{display:block;font:500 13px "Playfair Display",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ruou);margin-bottom:6px}
+input[type=text],textarea{width:100%;font:18px "EB Garamond",serif;color:var(--chu);background:var(--kem);border:1px solid var(--ke);border-radius:10px;padding:10px 12px}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--ruou);outline-offset:1px}
+textarea{min-height:120px;resize:vertical}
+.chon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chon label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--ke);border-radius:10px;background:var(--kem);cursor:pointer;font-size:17px}
+.chon input{accent-color:var(--ruou);width:18px;height:18px;margin:0}
+.chon label:has(input:checked){border-color:var(--ruou);background:#F3E6E4}
+.xem{margin-top:16px;padding:14px;border-radius:12px;background:var(--kem-dam);text-align:center}
+.xem .kg{font-style:italic;color:var(--phu);font-size:16px}
+.xem .ten{font:italic 700 26px/1.2 "Playfair Display",serif;color:var(--ruou);margin:2px 0 8px;overflow-wrap:anywhere}
+.xem .cau{font-style:italic;font-size:16px;margin:0}
+.xem .xung{color:var(--ruou);font-style:normal;font-weight:500}
+.link{margin-top:14px;font-size:14px;color:var(--phu);overflow-wrap:anywhere;background:var(--kem);border:1px dashed var(--ke);border-radius:10px;padding:8px 10px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button,.nut a{font:500 16px "EB Garamond",serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ruou);background:var(--ruou);color:var(--kem);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.phu,.nut a.phu{background:transparent;color:var(--ruou)}
+button:focus-visible,.nut a:focus-visible{outline:2px solid var(--ruou);outline-offset:2px}
+.bao{font-size:15px;color:var(--xanh);min-height:22px;margin-top:6px}
+details summary{cursor:pointer;color:var(--ruou);font-size:16px;min-height:44px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+td{border-top:1px solid var(--ke);padding:8px 4px;vertical-align:middle}
+td.ten-o{overflow-wrap:anywhere}
+td select{font:16px "EB Garamond",serif;border:1px solid var(--ke);border-radius:8px;background:var(--kem);min-height:40px;padding:0 6px;color:var(--chu)}
+td button{min-height:40px;padding:0 12px;font-size:15px}
+.rong{color:var(--phu);font-size:15px;margin-top:8px}
+</style>
+</head>
+<body>
+<main class="khung">
+  <h1>Tạo link thiệp</h1>
+  <p class="nho giua">Gõ tên khách theo cách chị gọi, chọn xưng hô rồi chép link gửi qua Zalo.</p>
+
+  <section class="the" aria-label="Tạo một link">
+    <label class="nhan" for="ten">Tên khách</label>
+    <input type="text" id="ten" placeholder="vd: anh Nam, chị Hoa, cô Lan, team Marketing" autocomplete="off">
+
+    <p class="nhan" style="margin:16px 0 6px" id="nhanXung">Cô dâu chú rể xưng</p>
+    <div class="chon" role="radiogroup" aria-labelledby="nhanXung">
+      <label><input type="radio" name="xung" value="" checked> Tự đoán theo tên</label>
+      <label><input type="radio" name="xung" value="minh"> chúng mình</label>
+      <label><input type="radio" name="xung" value="em"> chúng em</label>
+      <label><input type="radio" name="xung" value="chau"> chúng cháu</label>
+    </div>
+
+    <div class="xem" aria-live="polite">
+      <div class="kg">Kính gửi</div>
+      <div class="ten" id="xemTen">Bạn</div>
+      <p class="cau">Rất mong ngày vui của <span class="xung" id="xemXung">chúng mình</span> có sự góp mặt của <span id="xemGiua">bạn</span>.</p>
+    </div>
+    <div class="link" id="link"></div>
+    <div class="nut">
+      <button type="button" id="chep">Chép link</button>
+      <a class="phu" id="moThu" href="#" target="_blank" rel="noopener">Mở thử</a>
+    </div>
+    <div class="bao" id="bao" role="status"></div>
+  </section>
+
+  <section class="the" aria-label="Tạo nhiều link">
+    <details>
+      <summary>Tạo nhiều link một lúc</summary>
+      <label class="nhan" for="nhieu" style="margin-top:8px">Mỗi dòng một tên</label>
+      <textarea id="nhieu" placeholder="anh Nam&#10;chị Hoa&#10;cô Lan&#10;team Kế toán"></textarea>
+      <div class="nut"><button type="button" id="taoNhieu">Tạo link</button><button type="button" class="phu" id="chepHet" hidden>Chép tất cả</button></div>
+      <table id="bang" hidden><tbody></tbody></table>
+      <div class="bao" id="baoNhieu" role="status"></div>
+    </details>
+  </section>
+
+  <section class="the" aria-label="Địa chỉ trang thiệp">
+    <details>
+      <summary>Địa chỉ trang thiệp</summary>
+      <p class="nho" style="margin:4px 0 8px">Link tạo ra sẽ bắt đầu bằng địa chỉ này. Khi trang tạo link nằm cùng trang thiệp thì tự điền, không cần sửa.</p>
+      <input type="text" id="goc" inputmode="url" autocomplete="off">
+    </details>
+  </section>
+</main>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  // ---- giong het logic trong thiep (thiep-nha-gai-v6): viet hoa ten, doan xung ho ----
+  const THUONG = new Set(('anh chị em bạn cô chú bác ông bà cậu mợ dì dượng thím cháu con bé bố mẹ ba má '
+    + 'gia đình nhà họ hàng vợ chồng người thương yêu và cùng với & các những cả toàn thể quý khách thân mến '
+    + 'team nhóm phòng ban lớp hội đội tổ công ty cty sếp thầy đồng nghiệp xóm trường kế toán kinh doanh nhân sự hành chính kỹ thuật').split(' '));
+  const hoa = w => w.charAt(0).toLocaleUpperCase('vi') + w.slice(1);
+  const vietHoa = s => s.split(' ').map((w, i) => i === 0 ? hoa(w) : (w !== w.toLocaleLowerCase('vi') || THUONG.has(w)) ? w : hoa(w)).join(' ');
+  const BO_QUA = new Set('gia đình nhà vợ chồng cả các toàn thể'.split(' '));
+  const NHOM_EM = new Set('anh chị sếp thầy'.split(' '));
+  const NHOM_CHAU = new Set('cô chú bác ông bà cậu mợ dì dượng thím'.split(' '));
+  const xungTheoTen = ten => { for (const w of ten.toLocaleLowerCase('vi').split(' ')) { if (BO_QUA.has(w)) continue;
+      return NHOM_EM.has(w) ? 'em' : NHOM_CHAU.has(w) ? 'chau' : 'minh'; } return 'minh'; };
+  const CHU = {minh:'chúng mình', em:'chúng em', chau:'chúng cháu'};
+  const gon = s => s.trim().replace(/\s+/g, ' ');
+  const giua = ten => { const dau = ten.split(' ')[0]; return THUONG.has(dau.toLocaleLowerCase('vi')) ? dau.toLocaleLowerCase('vi') + ten.slice(dau.length) : ten; };
+
+  // ---- dia chi trang thiep ----
+  const MAC_DINH = 'https://loan-hiep-wedding.pages.dev/';
+  const tuTrang = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
+    ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
+  let goc = localStorage.getItem('thiep-goc') || tuTrang || MAC_DINH;
+  $('goc').value = goc;
+  $('goc').addEventListener('input', () => { goc = gon($('goc').value); if (goc && !goc.endsWith('/') && !/\.html?$/.test(goc)) goc += '/'; localStorage.setItem('thiep-goc', goc); ve(); });
+
+  const taoLink = (ten, xung) => { const q = new URLSearchParams(); q.set('to', ten); if (xung) q.set('xung', xung); return goc + '?' + q.toString(); };
+  const chep = (chu, bao, loi) => (navigator.clipboard ? navigator.clipboard.writeText(chu) : Promise.reject())
+    .then(() => { bao.textContent = loi; }, () => { bao.textContent = 'Máy không cho chép tự động, chị bấm giữ vào link để chép.'; });
+
+  // ---- mot link ----
+  const xungChon = () => document.querySelector('input[name=xung]:checked').value;
+  function ve(){
+    const raw = gon($('ten').value);
+    const ten = raw ? vietHoa(raw) : 'Bạn';
+    const tu = xungTheoTen(ten), chon = xungChon();
+    const xung = chon || tu;
+    $('xemTen').textContent = ten;
+    $('xemXung').textContent = CHU[xung];
+    $('xemGiua').textContent = giua(ten);
+    // chi ghi &xung= khi chi chon khac voi thiep tu doan, cho link ngan
+    const link = raw ? taoLink(raw, chon && chon !== tu ? chon : '') : goc;
+    $('link').textContent = link; $('moThu').href = link;
+    document.querySelector('input[name=xung][value=""]').parentElement.lastChild.textContent = ' Tự đoán: ' + CHU[tu];
+    $('bao').textContent = '';
+  }
+  $('ten').addEventListener('input', ve);
+  document.querySelectorAll('input[name=xung]').forEach(r => r.addEventListener('change', ve));
+  $('chep').addEventListener('click', () => { if (!gon($('ten').value)) { $('bao').textContent = 'Chị gõ tên khách trước nhé.'; $('ten').focus(); return; }
+    chep($('link').textContent, $('bao'), 'Đã chép link cho ' + vietHoa(gon($('ten').value)) + '.'); });
+  ve();
+
+  // ---- nhieu link ----
+  const tb = $('bang').tBodies[0];
+  function veHang(raw){
+    const ten = vietHoa(raw), tu = xungTheoTen(ten);
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="ten-o"></td><td><select aria-label="Xưng hô"></select></td><td><button type="button" class="phu">Chép</button></td>';
+    tr.cells[0].textContent = ten;
+    const s = tr.querySelector('select');
+    ['minh', 'em', 'chau'].forEach(k => { const o = new Option(CHU[k], k); if (k === tu) o.selected = true; s.add(o); });
+    tr.link = () => taoLink(raw, s.value !== tu ? s.value : '');
+    tr.querySelector('button').addEventListener('click', () => chep(tr.link(), $('baoNhieu'), 'Đã chép link cho ' + ten + '.'));
+    tb.appendChild(tr);
+  }
+  $('taoNhieu').addEventListener('click', () => {
+    tb.innerHTML = '';
+    const ds = $('nhieu').value.split('\n').map(gon).filter(Boolean);
+    ds.forEach(veHang);
+    $('bang').hidden = !ds.length; $('chepHet').hidden = !ds.length;
+    $('baoNhieu').textContent = ds.length ? 'Đã tạo ' + ds.length + ' link. Đổi xưng hô ở cột giữa nếu cần.' : 'Chị dán danh sách tên, mỗi dòng một tên.';
+  });
+  $('chepHet').addEventListener('click', () => {
+    const chu = [...tb.rows].map(tr => tr.cells[0].textContent + ': ' + tr.link()).join('\n');
+    chep(chu, $('baoNhieu'), 'Đã chép ' + tb.rows.length + ' dòng, mỗi dòng gồm tên và link.');
+  });
+})();
+</script>
+</body>
+</html>
