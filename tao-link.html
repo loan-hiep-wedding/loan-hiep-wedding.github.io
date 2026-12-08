@@ -113,7 +113,7 @@ td button{min-height:40px;padding:0 12px;font-size:15px}
   const giua = ten => { const dau = ten.split(' ')[0]; return THUONG.has(dau.toLocaleLowerCase('vi')) ? dau.toLocaleLowerCase('vi') + ten.slice(dau.length) : ten; };
 
   // ---- dia chi trang thiep ----
-  const MAC_DINH = 'https://loan-hiep-wedding.pages.dev/';
+  const MAC_DINH = 'https://loan-hiep-wedding.github.io/';
   const tuTrang = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
     ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
   let goc = localStorage.getItem('thiep-goc') || tuTrang || MAC_DINH;
