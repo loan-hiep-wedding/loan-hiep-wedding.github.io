@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Tạo link thiệp · Loan & Hiệp</title>
+<title>Tạo link thiệp mời · Loan & Hiệp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -43,12 +43,34 @@ td.ten-o{overflow-wrap:anywhere}
 td select{font:16px "EB Garamond",serif;border:1px solid var(--ke);border-radius:8px;background:var(--kem);min-height:40px;padding:0 6px;color:var(--chu)}
 td button{min-height:40px;padding:0 12px;font-size:15px}
 .rong{color:var(--phu);font-size:15px;margin-top:8px}
+.vai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vai label{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:8px;border:1px solid var(--ke);border-radius:12px;background:var(--kem);cursor:pointer;text-align:center;line-height:1.2}
+.vai label b{font:500 18px "Playfair Display",serif;color:var(--ruou)}
+.vai label span{font-size:14px;color:var(--phu);margin-top:2px}
+.vai input{position:absolute;opacity:0;pointer-events:none}
+.vai label:has(input:checked){border-color:var(--ruou);background:#F3E6E4;box-shadow:inset 0 0 0 1px var(--ruou)}
+.vai label:has(input:focus-visible){outline:2px solid var(--ruou);outline-offset:2px}
+ol.buoc{margin:8px 0 0;padding-left:22px;font-size:16px}
+ol.buoc li{margin:4px 0}
 </style>
 </head>
 <body>
 <main class="khung">
   <h1>Tạo link thiệp</h1>
-  <p class="nho giua">Gõ tên khách theo cách chị gọi, chọn xưng hô rồi chép link gửi qua Zalo.</p>
+  <p class="nho giua">Mỗi khách một link riêng: mở thiệp ra là thấy tên mình.</p>
+
+  <section class="the" aria-label="Bạn là ai">
+    <p class="nhan" style="margin:0 0 8px" id="nhanVai">Bạn là</p>
+    <div class="vai" role="radiogroup" aria-labelledby="nhanVai">
+      <label><input type="radio" name="vai" value="gai"><b>Cô dâu</b><span>Loan · thiệp nhà gái</span></label>
+      <label><input type="radio" name="vai" value="trai"><b>Chú rể</b><span>Hiệp · thiệp nhà trai</span></label>
+    </div>
+    <ol class="buoc">
+      <li>Chọn mình là cô dâu hay chú rể (link hai nhà khác nhau).</li>
+      <li>Gõ tên khách theo cách bạn gọi, vd "anh Nam", "cô Lan", "team Kế toán".</li>
+      <li>Kiểm tra xưng hô ở khung xem trước, bấm <b>Chép link</b> rồi dán vào Zalo hay Messenger gửi khách.</li>
+    </ol>
+  </section>
 
   <section class="the" aria-label="Tạo một link">
     <label class="nhan" for="ten">Tên khách</label>
@@ -86,13 +108,14 @@ td button{min-height:40px;padding:0 12px;font-size:15px}
     </details>
   </section>
 
-  <section class="the" aria-label="Địa chỉ trang thiệp">
-    <details>
-      <summary>Địa chỉ trang thiệp</summary>
-      <p class="nho" style="margin:4px 0 8px">Link tạo ra sẽ bắt đầu bằng địa chỉ này. Khi trang tạo link nằm cùng trang thiệp thì tự điền, không cần sửa.</p>
-      <input type="text" id="goc" inputmode="url" autocomplete="off">
-    </details>
+  <section class="the" aria-label="Danh sách khách xác nhận">
+    <p class="nhan" style="margin:0 0 6px">Ai đến, ai không đến</p>
+    <p class="nho" style="margin:0 0 4px">Khách bấm "Gửi xác nhận" trên thiệp thì tên, có đến hay không, số người và lời chúc tự ghi vào Google Sheet: khách nhà gái ở tab <b>Khách cô dâu</b>, khách nhà trai ở tab <b>Khách chú rể</b>.</p>
+    <div class="nut"><a id="moSheet" href="https://docs.google.com/spreadsheets/d/1UGGXNl8R7ihso0TlSfgz3UT7OeGeaiTZMQ9vkrOVrRI/edit" target="_blank" rel="noopener">Mở danh sách khách xác nhận</a></div>
+    <p class="nho" style="margin:8px 0 0">Chỉ mở được bằng tài khoản Google đã được chia sẻ Sheet. Không mở được thì nhắn người giữ Sheet thêm Gmail của bạn.</p>
   </section>
+
+  <p class="nho giua" id="diaChi" style="margin-top:14px"></p>
 </main>
 <script>
 (function(){
@@ -112,17 +135,18 @@ td button{min-height:40px;padding:0 12px;font-size:15px}
   const gon = s => s.trim().replace(/\s+/g, ' ');
   const giua = ten => { const dau = ten.split(' ')[0]; return THUONG.has(dau.toLocaleLowerCase('vi')) ? dau.toLocaleLowerCase('vi') + ten.slice(dau.length) : ten; };
 
-  // ---- dia chi trang thiep ----
-  const MAC_DINH = 'https://loan-hiep-wedding.github.io/';
-  const tuTrang = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
-    ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
-  let goc = localStorage.getItem('thiep-goc') || tuTrang || MAC_DINH;
-  $('goc').value = goc;
-  $('goc').addEventListener('input', () => { goc = gon($('goc').value); if (goc && !goc.endsWith('/') && !/\.html?$/.test(goc)) goc += '/'; localStorage.setItem('thiep-goc', goc); ve(); });
+  // ---- dia chi trang thiep: moi nha mot link (chi chot 08/12: cho chon co dau / chu re, bo o sua dia chi) ----
+  const NHA = { gai: 'https://loan-hiep-wedding.github.io/', trai: 'https://loan-hiep-wedding.github.io/nha-trai/' };
+  localStorage.removeItem('thiep-goc');   // bo dia chi cu da luu (vd pages.dev)
+  let vai = localStorage.getItem('thiep-vai'); if (!NHA[vai]) vai = '';
+  let goc = NHA[vai || 'gai'];
+  const datVai = v => { vai = v; goc = NHA[v]; localStorage.setItem('thiep-vai', v);
+    $('diaChi').textContent = 'Link đang tạo cho thiệp ' + (v === 'trai' ? 'nhà trai: ' : 'nhà gái: ') + goc; ve(); veLai(); };
+  document.querySelectorAll('input[name=vai]').forEach(r => { r.checked = r.value === vai; r.addEventListener('change', () => datVai(r.value)); });
 
   const taoLink = (ten, xung) => { const q = new URLSearchParams(); q.set('to', ten); if (xung) q.set('xung', xung); return goc + '?' + q.toString(); };
   const chep = (chu, bao, loi) => (navigator.clipboard ? navigator.clipboard.writeText(chu) : Promise.reject())
-    .then(() => { bao.textContent = loi; }, () => { bao.textContent = 'Máy không cho chép tự động, chị bấm giữ vào link để chép.'; });
+    .then(() => { bao.textContent = loi; }, () => { bao.textContent = 'Máy không cho chép tự động, bạn bấm giữ vào link để chép.'; });
 
   // ---- mot link ----
   const xungChon = () => document.querySelector('input[name=xung]:checked').value;
@@ -142,10 +166,9 @@ td button{min-height:40px;padding:0 12px;font-size:15px}
   }
   $('ten').addEventListener('input', ve);
   document.querySelectorAll('input[name=xung]').forEach(r => r.addEventListener('change', ve));
-  $('chep').addEventListener('click', () => { if (!gon($('ten').value)) { $('bao').textContent = 'Chị gõ tên khách trước nhé.'; $('ten').focus(); return; }
+  $('chep').addEventListener('click', () => { if (!vai) { $('bao').textContent = 'Bạn chọn mình là cô dâu hay chú rể ở trên trước nhé.'; return; }
+    if (!gon($('ten').value)) { $('bao').textContent = 'Bạn gõ tên khách trước nhé.'; $('ten').focus(); return; }
     chep($('link').textContent, $('bao'), 'Đã chép link cho ' + vietHoa(gon($('ten').value)) + '.'); });
-  ve();
-
   // ---- nhieu link ----
   const tb = $('bang').tBodies[0];
   function veHang(raw){
@@ -159,17 +182,21 @@ td button{min-height:40px;padding:0 12px;font-size:15px}
     tr.querySelector('button').addEventListener('click', () => chep(tr.link(), $('baoNhieu'), 'Đã chép link cho ' + ten + '.'));
     tb.appendChild(tr);
   }
+  // doi co dau / chu re thi bang nhieu link tao lai theo link moi
+  function veLai(){ if (tb && tb.rows.length) $('taoNhieu').click(); }
   $('taoNhieu').addEventListener('click', () => {
+    if (!vai) { $('baoNhieu').textContent = 'Bạn chọn mình là cô dâu hay chú rể ở trên trước nhé.'; return; }
     tb.innerHTML = '';
     const ds = $('nhieu').value.split('\n').map(gon).filter(Boolean);
     ds.forEach(veHang);
     $('bang').hidden = !ds.length; $('chepHet').hidden = !ds.length;
-    $('baoNhieu').textContent = ds.length ? 'Đã tạo ' + ds.length + ' link. Đổi xưng hô ở cột giữa nếu cần.' : 'Chị dán danh sách tên, mỗi dòng một tên.';
+    $('baoNhieu').textContent = ds.length ? 'Đã tạo ' + ds.length + ' link. Đổi xưng hô ở cột giữa nếu cần.' : 'Bạn dán danh sách tên, mỗi dòng một tên.';
   });
   $('chepHet').addEventListener('click', () => {
     const chu = [...tb.rows].map(tr => tr.cells[0].textContent + ': ' + tr.link()).join('\n');
     chep(chu, $('baoNhieu'), 'Đã chép ' + tb.rows.length + ' dòng, mỗi dòng gồm tên và link.');
   });
+  if (vai) datVai(vai); else { ve(); $('diaChi').textContent = 'Chọn cô dâu hoặc chú rể để tạo đúng link thiệp nhà mình.'; }
 })();
 </script>
 </body>

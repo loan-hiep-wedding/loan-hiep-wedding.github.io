@@ -843,8 +843,8 @@ textarea.o-nhap{resize:none;font-style:italic}
   const xemAnh = $('xemAnh');
   document.querySelectorAll('.anh-khung').forEach(k => k.addEventListener('click', () => { xemAnh.firstElementChild.src = k.querySelector('img').src; xemAnh.hidden = false; }));
   xemAnh.addEventListener('click', () => { xemAnh.hidden = true; });
-  // ----- xac nhan tham du (chua noi Google Sheet: RSVP_URL trong thi chi bao ban xem thu) -----
-  const RSVP_URL = '';
+  // ----- xac nhan tham du: gui vao Google Sheet (Apps Script, 2 tab Khach co dau / Khach chu re) -----
+  const RSVP_URL = 'https://script.google.com/macros/s/AKfycbyAgnoDT5I3yMNQK1TfbD0x6sYq66Uu8rmbr-55LA9uE1p8jeRrtlWz9NJbBzrKRQt2/exec';
   let den = 1, so = 1;
   document.querySelectorAll('.chon').forEach(c => c.addEventListener('click', () => { den = +c.dataset.den;
     document.querySelectorAll('.chon').forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', x === c); });
@@ -852,12 +852,14 @@ textarea.o-nhap{resize:none;font-style:italic}
   document.querySelectorAll('[data-buoc]').forEach(n => n.addEventListener('click', () => { so = Math.min(10, Math.max(1, so + +n.dataset.buoc)); $('soNguoi').textContent = so; }));
   $('phieu').addEventListener('submit', e => { e.preventDefault();
     const bao = $('baoGui'), ten = $('rTen').value.trim();
-    if (!ten) { bao.textContent = 'Vui lòng điền họ tên ạ.'; bao.hidden = false; $('rTen').focus(); return; }
+    if (!ten) { bao.textContent = 'Vui lòng điền họ tên.'; bao.hidden = false; $('rTen').focus(); return; }
     const goi = { ten, den, so: den ? so : 0, loi: $('rLoi').value.trim(), ban: 'nha-gai', luc: new Date().toISOString() };
     if (!RSVP_URL) { bao.textContent = 'Bản xem thử: phản hồi chưa được gửi đi.'; bao.hidden = false; return; }
+    const nut = $('phieu').querySelector('[type=submit]'); if (nut.disabled) return; nut.disabled = true;
+    bao.textContent = 'Đang gửi…'; bao.hidden = false;
     fetch(RSVP_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(goi) })
-      .then(() => { bao.textContent = 'Cảm ơn ' + khachGiua + ', ' + XUNG + ' đã nhận được phản hồi ạ.'; bao.hidden = false; })
-      .catch(() => { bao.textContent = 'Chưa gửi được, vui lòng thử lại ạ.'; bao.hidden = false; });
+      .then(() => { bao.textContent = 'Cảm ơn ' + khachGiua + ', ' + XUNG + ' đã nhận được phản hồi.'; bao.hidden = false; })
+      .catch(() => { nut.disabled = false; bao.textContent = 'Chưa gửi được, vui lòng thử lại.'; bao.hidden = false; });
   });
   // ----- mung cuoi: 2 the QR (du lieu Mat: chi nam trong file nay, khong dua len trang duyet) -----
   /*MAT*/const TK = [{anh:'',so:''},{anh:'',so:''}];/*HET-MAT*/
