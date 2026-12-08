@@ -867,7 +867,7 @@ textarea.o-nhap{resize:none;font-style:italic}
       .catch(() => { nut.disabled = false; bao.textContent = 'Chưa gửi được, vui lòng thử lại.'; bao.hidden = false; });
   });
   // ----- mung cuoi: 2 the QR (du lieu Mat: chi nam trong file nay, khong dua len trang duyet) -----
-  /*MAT*/const TK = [{anh:'',so:''},{anh:'',so:''}];/*HET-MAT*/
+  /*MAT*/const TK = [{anh:'qr/the-qr-co-dau.png',so:"0373998015"},{anh:'qr/the-qr-chu-re.png',so:"19036189098011"}];/*HET-MAT*/
   let iQR = 0;
   function veQR(){ const t = TK[iQR], o = $('theQR');
     o.innerHTML = t.anh ? `<img src="${t.anh}" alt="Mã QR mừng cưới ${iQR ? 'chú rể' : 'cô dâu'}" width="900" height="1240">` : '<div class="trong">Bản xem thử không có mã QR thật</div>';
