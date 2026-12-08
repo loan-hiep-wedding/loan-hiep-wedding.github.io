@@ -416,7 +416,7 @@ textarea.o-nhap{resize:none;font-style:italic}
       <div class="mat trong" id="napTrong"></div>
     </div>
   </div>
-  <div class="kinh-gui" id="kinhGui"><div class="kg">Kính gửi</div><div class="tk" id="khachNgoai">Bạn</div></div>
+  <div class="kinh-gui" id="kinhGui"><div class="kg">Thân gửi</div><div class="tk" id="khachNgoai">Bạn</div></div>
   <div id="goiY">Chạm để mở</div>
 </main>
 
@@ -606,10 +606,15 @@ textarea.o-nhap{resize:none;font-style:italic}
   const BO_QUA = new Set('gia đình nhà vợ chồng cả các toàn thể'.split(' '));
   const NHOM_EM = new Set('anh chị sếp thầy'.split(' '));
   const NHOM_CHAU = new Set('cô chú bác ông bà cậu mợ dì dượng thím'.split(' '));
+  // khach la "em ..." thi co dau chu re xung "anh chị" (chi chot 08/12)
   const xungTheoTen = ten => { for (const w of ten.toLocaleLowerCase('vi').split(' ')) { if (BO_QUA.has(w)) continue;
-      return NHOM_EM.has(w) ? 'chúng em' : NHOM_CHAU.has(w) ? 'chúng cháu' : 'chúng mình'; } return 'chúng mình'; };
-  const qXung = new URLSearchParams(location.search).get('xung');
-  const XUNG = ({em:'chúng em', minh:'chúng mình', chau:'chúng cháu'})[qXung] || xungTheoTen(tenKhach);
+      return NHOM_EM.has(w) ? 'chúng em' : NHOM_CHAU.has(w) ? 'chúng cháu' : w === 'em' ? 'anh chị' : 'chúng mình'; } return 'chúng mình'; };
+  // &xung= nhan ma co san (em, minh, chau, anhchi) hoac chu tu go o trang tao link (vd "tụi mình"), toi da 24 ky tu
+  const qXung = (new URLSearchParams(location.search).get('xung') || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+  const DAI_TU = new Set('chúng tụi bọn mình em anh chị cháu tớ tôi con'.split(' '));
+  const xungGo = qXung && DAI_TU.has(qXung.split(' ')[0].toLocaleLowerCase('vi')) ? qXung.charAt(0).toLocaleLowerCase('vi') + qXung.slice(1) : qXung;
+  const XUNG = ({em:'chúng em', minh:'chúng mình', chau:'chúng cháu', anhchi:'anh chị'})[qXung] || xungGo || xungTheoTen(tenKhach);
+  document.querySelector('#kinhGui .kg').textContent = XUNG === 'chúng cháu' ? 'Kính gửi' : 'Thân gửi';
   document.querySelectorAll('.xung').forEach(e => e.textContent = XUNG);
   document.querySelectorAll('.xung-hoa').forEach(e => e.textContent = hoa(XUNG));
   $('hoiDen').textContent = hoa(xungKhach) + ' sẽ đến chứ?';

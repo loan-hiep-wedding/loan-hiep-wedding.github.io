@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Mea+Culpa&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Playfair+Display+SC&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 /* BAN NHA TRAI (dung tu ban nha gai v6 ngay 08/12/2026): ten Hiep truoc, Le Thanh Hon, 01/01/2027 17:00,
-   lich trinh nha trai, QR chu re truoc. Cho con cho chot: tim chu CHO-CHOT trong tep.
+   lich trinh nha trai, QR chu re truoc. Dia diem tiec: San bong Xom Trai (chot 08/12).
    v6 · 08/12/2026 toi: thu tu moi chi chot (xem cuoi CSS). Goc: Phuong an A, lan 5. Bam 2 anh chi gui:
    (1) phong bi do ruou nam ngang, nap chu V co duong chi dap + REN CUNG TONG;
    (2) hieu ung mo: nap lat len, tam thiep giay cotton mep xe troi len khoi tui.
@@ -408,8 +408,8 @@ textarea.o-nhap{resize:none;font-style:italic}
           <div class="ngay">01 . 01 . 2027</div>
           <div class="am">tức ngày 24 tháng 11 năm Bính Ngọ</div>
           <div class="gach"></div>
-          <!-- /*CHO-CHOT*/ dia diem tiec nha trai chua chot -->
-          <div class="noi">Thứ Sáu · Địa điểm sẽ báo sau</div>
+          <!-- dia diem tiec nha trai chi chot 08/12: San bong Xom Trai -->
+          <div class="noi">Thứ Sáu · Sân bóng Xóm Trại</div>
         </div>
         <div class="anh-thiep" aria-hidden="true"><div class="nhan-thiep">Our wedding</div><img src="../anh/bia-love.webp" alt="" width="900" height="1350"></div>
       </div>
@@ -420,7 +420,7 @@ textarea.o-nhap{resize:none;font-style:italic}
       <div class="mat trong" id="napTrong"></div>
     </div>
   </div>
-  <div class="kinh-gui" id="kinhGui"><div class="kg">Kính gửi</div><div class="tk" id="khachNgoai">Bạn</div></div>
+  <div class="kinh-gui" id="kinhGui"><div class="kg">Thân gửi</div><div class="tk" id="khachNgoai">Bạn</div></div>
   <div id="goiY">Chạm để mở</div>
 </main>
 
@@ -454,8 +454,8 @@ textarea.o-nhap{resize:none;font-style:italic}
       <div class="ngay-to">01 . 01 . 2027</div>
       <div class="am">tức ngày 24 tháng 11 năm Bính Ngọ</div>
       <div class="vach-ngan"></div>
-      <!-- /*CHO-CHOT*/ dia diem tiec nha trai chua chot -->
-      <div class="noi">Thứ Sáu · Địa điểm sẽ báo sau</div>
+      <!-- dia diem tiec nha trai chi chot 08/12: San bong Xom Trai -->
+      <div class="noi">Thứ Sáu · Sân bóng Xóm Trại</div>
       </div>
     </div>
   </section>
@@ -493,9 +493,9 @@ textarea.o-nhap{resize:none;font-style:italic}
         <div><div class="gio">13:00</div><div class="le">Lễ thành hôn</div><div class="noi">Tư gia nhà trai<br>219 Xóm Trại, Thiên Lộc</div><a class="chi-duong" data-toa-do="21.13078,105.80264" target="_blank" rel="noopener">Chỉ đường ↗</a></div></div>
     </div>
     <svg class="noi-cham" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path d="M44 2 C44 30, 256 14, 256 42"/></svg>
-    <!-- /*CHO-CHOT*/ dia diem tiec nha trai: khi chot thi thay dong "Địa điểm sẽ báo sau" va dien data-toa-do="lat,lng" (de trong thi nut Chi duong tu an) -->
+    <!-- dia diem tiec nha trai chi chot 08/12: San bong Xom Trai, toa do tu link Google Maps chi gui (plus code 4RM3+2VR, Google ghi ten "San bong Kim No") -->
     <div class="moc dao chinh hien-dan"><img class="bieu" src="../hoa-van/ly-ruou-trang.png" alt="" width="260" height="260">
-      <div><div class="nhan-chinh">Tiệc chính</div><div class="gio">17:00<span class="den"> – 18:00</span></div><div class="le">Tiệc mừng</div><div class="noi">Địa điểm sẽ báo sau</div><a class="chi-duong" data-toa-do="" target="_blank" rel="noopener">Chỉ đường ↗</a></div></div>
+      <div><div class="nhan-chinh">Tiệc chính</div><div class="gio">17:00<span class="den"> – 18:00</span></div><div class="le">Tiệc mừng</div><div class="noi">Sân bóng Xóm Trại</div><a class="chi-duong" data-toa-do="21.13261,105.80464" target="_blank" rel="noopener">Chỉ đường ↗</a></div></div>
   </section>
 
   <!-- 06 CHUYEN TINH CHUNG MINH · 08/12 toi: chi bo 4 anh cu, chi con khung anh trai tim -->
@@ -608,10 +608,15 @@ textarea.o-nhap{resize:none;font-style:italic}
   const BO_QUA = new Set('gia đình nhà vợ chồng cả các toàn thể'.split(' '));
   const NHOM_EM = new Set('anh chị sếp thầy'.split(' '));
   const NHOM_CHAU = new Set('cô chú bác ông bà cậu mợ dì dượng thím'.split(' '));
+  // khach la "em ..." thi co dau chu re xung "anh chị" (chi chot 08/12)
   const xungTheoTen = ten => { for (const w of ten.toLocaleLowerCase('vi').split(' ')) { if (BO_QUA.has(w)) continue;
-      return NHOM_EM.has(w) ? 'chúng em' : NHOM_CHAU.has(w) ? 'chúng cháu' : 'chúng mình'; } return 'chúng mình'; };
-  const qXung = new URLSearchParams(location.search).get('xung');
-  const XUNG = ({em:'chúng em', minh:'chúng mình', chau:'chúng cháu'})[qXung] || xungTheoTen(tenKhach);
+      return NHOM_EM.has(w) ? 'chúng em' : NHOM_CHAU.has(w) ? 'chúng cháu' : w === 'em' ? 'anh chị' : 'chúng mình'; } return 'chúng mình'; };
+  // &xung= nhan ma co san (em, minh, chau, anhchi) hoac chu tu go o trang tao link (vd "tụi mình"), toi da 24 ky tu
+  const qXung = (new URLSearchParams(location.search).get('xung') || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+  const DAI_TU = new Set('chúng tụi bọn mình em anh chị cháu tớ tôi con'.split(' '));
+  const xungGo = qXung && DAI_TU.has(qXung.split(' ')[0].toLocaleLowerCase('vi')) ? qXung.charAt(0).toLocaleLowerCase('vi') + qXung.slice(1) : qXung;
+  const XUNG = ({em:'chúng em', minh:'chúng mình', chau:'chúng cháu', anhchi:'anh chị'})[qXung] || xungGo || xungTheoTen(tenKhach);
+  document.querySelector('#kinhGui .kg').textContent = XUNG === 'chúng cháu' ? 'Kính gửi' : 'Thân gửi';
   document.querySelectorAll('.xung').forEach(e => e.textContent = XUNG);
   document.querySelectorAll('.xung-hoa').forEach(e => e.textContent = hoa(XUNG));
   $('hoiDen').textContent = hoa(xungKhach) + ' sẽ đến chứ?';

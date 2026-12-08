@@ -23,7 +23,15 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--ruou);outline-offs
 textarea{min-height:120px;resize:vertical}
 .chon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .chon label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--ke);border-radius:10px;background:var(--kem);cursor:pointer;font-size:17px}
-.chon input{accent-color:var(--ruou);width:18px;height:18px;margin:0}
+.chon input{accent-color:var(--ruou);width:18px;height:18px;margin:0;flex:none}
+.chon label.khac{grid-column:1/-1}
+.chon label.khac input[type=text]{flex:1;min-width:0;width:auto;height:auto;padding:6px 10px;font-size:17px;background:#FFFCF7}
+textarea#loiNhan{min-height:250px;font-size:17px;line-height:1.45;background:#FFFCF7}
+.tin{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:12px 0 0;font-size:17px}
+.tin label{display:flex;align-items:center;gap:8px}
+.tin button{min-height:40px;padding:0 14px;font-size:16px}
+.tin select{font:17px "EB Garamond",serif;border:1px solid var(--ke);border-radius:8px;background:var(--kem);min-height:40px;padding:0 8px;color:var(--chu)}
+td .hai{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .chon label:has(input:checked){border-color:var(--ruou);background:#F3E6E4}
 .xem{margin-top:16px;padding:14px;border-radius:12px;background:var(--kem-dam);text-align:center}
 .xem .kg{font-style:italic;color:var(--phu);font-size:16px}
@@ -68,7 +76,8 @@ ol.buoc li{margin:4px 0}
     <ol class="buoc">
       <li>Chọn mình là cô dâu hay chú rể (link hai nhà khác nhau).</li>
       <li>Gõ tên khách theo cách bạn gọi, vd "anh Nam", "cô Lan", "team Kế toán".</li>
-      <li>Kiểm tra xưng hô ở khung xem trước, bấm <b>Chép link</b> rồi dán vào Zalo hay Messenger gửi khách.</li>
+      <li>Kiểm tra xưng hô ở khung xem trước. Muốn xưng kiểu khác (vd "tụi mình") thì chọn <b>Khác</b> rồi gõ vào.</li>
+      <li>Chọn lời nhắn hợp với khách, sửa nếu muốn, bấm <b>Chép lời nhắn + link</b> rồi dán vào Zalo hay Messenger.</li>
     </ol>
   </section>
 
@@ -76,22 +85,36 @@ ol.buoc li{margin:4px 0}
     <label class="nhan" for="ten">Tên khách</label>
     <input type="text" id="ten" placeholder="vd: anh Nam, chị Hoa, cô Lan, team Marketing" autocomplete="off">
 
-    <p class="nhan" style="margin:16px 0 6px" id="nhanXung">Cô dâu chú rể xưng</p>
+    <p class="nhan" style="margin:16px 0 6px" id="nhanXung">Trên thiệp, cô dâu chú rể xưng</p>
     <div class="chon" role="radiogroup" aria-labelledby="nhanXung">
       <label><input type="radio" name="xung" value="" checked> Tự đoán theo tên</label>
       <label><input type="radio" name="xung" value="minh"> chúng mình</label>
       <label><input type="radio" name="xung" value="em"> chúng em</label>
+      <label><input type="radio" name="xung" value="anhchi"> anh chị</label>
       <label><input type="radio" name="xung" value="chau"> chúng cháu</label>
+      <label class="khac"><input type="radio" name="xung" value="khac"> Khác: <input type="text" id="xungKhac" maxlength="24" placeholder="vd: tụi mình, anh chị Loan Hiệp" aria-label="Cách xưng khác"></label>
     </div>
 
     <div class="xem" aria-live="polite">
-      <div class="kg">Kính gửi</div>
+      <div class="kg" id="xemKg">Thân gửi</div>
       <div class="ten" id="xemTen">Bạn</div>
       <p class="cau">Rất mong ngày vui của <span class="xung" id="xemXung">chúng mình</span> có sự góp mặt của <span id="xemGiua">bạn</span>.</p>
     </div>
     <div class="link" id="link"></div>
+
+    <p class="nhan" style="margin:18px 0 6px" id="nhanKb">Lời nhắn gửi kèm</p>
+    <div class="chon" role="radiogroup" aria-labelledby="nhanKb">
+      <label><input type="radio" name="kb" value="xa" checked> Khách ở xa</label>
+      <label><input type="radio" name="kb" value="giay"> Đã gửi thiệp giấy</label>
+      <label><input type="radio" name="kb" value="bao"> Báo tin vui</label>
+      <label><input type="radio" name="kb" value="truoc"> Online trước, giấy sau</label>
+    </div>
+    <div class="tin"><label>Trong tin nhắn, bạn xưng <select id="xungTin" aria-label="Cách xưng trong tin nhắn"></select></label>
+      <button type="button" class="phu" id="doiLoi">Đổi cách nói · 1/3</button></div>
+    <textarea id="loiNhan" aria-label="Lời nhắn gửi khách" style="margin-top:10px"></textarea>
     <div class="nut">
-      <button type="button" id="chep">Chép link</button>
+      <button type="button" id="chepLoi">Chép lời nhắn + link</button>
+      <button type="button" class="phu" id="chep">Chỉ chép link</button>
       <a class="phu" id="moThu" href="#" target="_blank" rel="noopener">Mở thử</a>
     </div>
     <div class="bao" id="bao" role="status"></div>
@@ -126,14 +149,20 @@ ol.buoc li{margin:4px 0}
     + 'team nhóm phòng ban lớp hội đội tổ công ty cty sếp thầy đồng nghiệp xóm trường kế toán kinh doanh nhân sự hành chính kỹ thuật').split(' '));
   const hoa = w => w.charAt(0).toLocaleUpperCase('vi') + w.slice(1);
   const vietHoa = s => s.split(' ').map((w, i) => i === 0 ? hoa(w) : (w !== w.toLocaleLowerCase('vi') || THUONG.has(w)) ? w : hoa(w)).join(' ');
+  const gon = s => s.trim().replace(/\s+/g, ' ');
+  const giua = ten => { const dau = ten.split(' ')[0]; return THUONG.has(dau.toLocaleLowerCase('vi')) ? dau.toLocaleLowerCase('vi') + ten.slice(dau.length) : ten; };
   const BO_QUA = new Set('gia đình nhà vợ chồng cả các toàn thể'.split(' '));
   const NHOM_EM = new Set('anh chị sếp thầy'.split(' '));
   const NHOM_CHAU = new Set('cô chú bác ông bà cậu mợ dì dượng thím'.split(' '));
   const xungTheoTen = ten => { for (const w of ten.toLocaleLowerCase('vi').split(' ')) { if (BO_QUA.has(w)) continue;
-      return NHOM_EM.has(w) ? 'em' : NHOM_CHAU.has(w) ? 'chau' : 'minh'; } return 'minh'; };
-  const CHU = {minh:'chúng mình', em:'chúng em', chau:'chúng cháu'};
-  const gon = s => s.trim().replace(/\s+/g, ' ');
-  const giua = ten => { const dau = ten.split(' ')[0]; return THUONG.has(dau.toLocaleLowerCase('vi')) ? dau.toLocaleLowerCase('vi') + ten.slice(dau.length) : ten; };
+      return NHOM_EM.has(w) ? 'em' : NHOM_CHAU.has(w) ? 'chau' : w === 'em' ? 'anhchi' : 'minh'; } return 'minh'; };
+  const CHU = {minh:'chúng mình', em:'chúng em', chau:'chúng cháu', anhchi:'anh chị'};
+  // xung tu go: viet thuong chu dau neu la dai tu (giong thiep), toi da 24 ky tu
+  const DAI_TU = new Set('chúng tụi bọn mình em anh chị cháu tớ tôi con'.split(' '));
+  const xungGo = s => { s = s.trim().replace(/\s+/g, ' ').slice(0, 24); return s && DAI_TU.has(s.split(' ')[0].toLocaleLowerCase('vi')) ? s.charAt(0).toLocaleLowerCase('vi') + s.slice(1) : s; };
+  // goi khach lan 2 trong cau: chi tu xung ho (anh, chi, em...), khong co thi giu ca ten (giong thiep)
+  const DAI = new Set('anh chị em bạn cô chú bác ông bà cậu mợ dì dượng thím sếp thầy'.split(' '));
+  const goiLai = ten => { const d = ten.split(' ')[0].toLocaleLowerCase('vi'); return DAI.has(d) ? d : giua(ten); };
 
   // ---- dia chi trang thiep: moi nha mot link (chi chot 08/12: cho chon co dau / chu re, bo o sua dia chi) ----
   const NHA = { gai: 'https://loan-hiep-wedding.github.io/', trai: 'https://loan-hiep-wedding.github.io/nha-trai/' };
@@ -145,41 +174,125 @@ ol.buoc li{margin:4px 0}
   document.querySelectorAll('input[name=vai]').forEach(r => { r.checked = r.value === vai; r.addEventListener('change', () => datVai(r.value)); });
 
   const taoLink = (ten, xung) => { const q = new URLSearchParams(); q.set('to', ten); if (xung) q.set('xung', xung); return goc + '?' + q.toString(); };
+  // trinh duyet trong Zalo/Messenger hay chan clipboard API: thu them cach cu (o chu an + execCommand)
+  const chepCu = chu => { const t = document.createElement('textarea'); t.value = chu; t.setAttribute('readonly', '');
+    t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(t);
+    t.select(); t.setSelectionRange(0, chu.length); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); return ok; };
   const chep = (chu, bao, loi) => (navigator.clipboard ? navigator.clipboard.writeText(chu) : Promise.reject())
-    .then(() => { bao.textContent = loi; }, () => { bao.textContent = 'Máy không cho chép tự động, bạn bấm giữ vào link để chép.'; });
+    .catch(() => chepCu(chu) ? 0 : Promise.reject())
+    .then(() => { bao.textContent = loi; }, () => { bao.textContent = 'Máy không cho chép tự động, bạn bấm giữ vào chữ để chép.'; });
+
+  // ---- loi nhan gui kem (chi duyet 08/12): ngay gio theo tung nha ----
+  const NGAY = {
+    gai:  { gio: '16:00, thứ Năm 31/12/2026', noi: 'Sân kho thôn Thọ Đa, Thiên Lộc, Hà Nội', khi: 'cuối năm nay' },
+    trai: { gio: '17:00, thứ Sáu 01/01/2027', noi: 'Sân bóng Xóm Trại, Thiên Lộc, Hà Nội', khi: 'ngày đầu năm mới' } };
+  // tin nhan la cua rieng co dau / chu re nen xung 1 nguoi (to, em, chi, anh, chau), than tinh, co icon (chi dan 08/12).
+  // Tren thiep van xung "chung minh", "anh chi"... nhu cu. Gio + dia diem de dong rieng cho khach nhin la thay.
+  // moi kieu 3 cach noi (chi dan 08/12: linh dong hon, tham khao mau tin nhan moi cuoi). Nguoi lon (xung chau):
+  // trang nha, it icon, "kinh moi", khong "nhe". Ban be: than tinh, co icon. Dong cuoi luon la loi tran trong.
+  const KB = {
+    xa: [
+      v => `Sắp tới bố mẹ ${v.x} có tổ chức tiệc mừng cưới cho ${v.x}${v.e('💍')} Ở xa không đưa thiệp tận tay cho ${v.g} được, ${v.x} xin phép gửi thiệp online, ${v.moi} ${v.g} đến chung vui cùng ${v.x}${v.nhe}${v.e('🥰')}\nSự có mặt của ${v.g} là niềm vui rất lớn với ${v.x} và gia đình ${v.c}`,
+      v => v.le
+        ? `${v.X} xin báo tin vui: ${v.x} sắp cưới. Vì ở xa nên ${v.x} chưa đưa thiệp tận tay ${v.g} được, ${v.x} xin phép gửi ${v.g} thiệp online. Nếu ${v.g} sắp xếp được, ${v.x} kính mời ${v.g} về chung vui cùng ${v.x} và gia đình.\n${v.X} xin cảm ơn ${v.g} ${v.c}`
+        : `${v.X} sắp cưới rồi ${v.g} ơi 💍 Tiếc là ở xa nên ${v.x} không đưa thiệp tận tay được, ${v.x} gửi ${v.g} tấm thiệp online này. Đường xa một chút, nhưng nếu sắp xếp được thì ${v.x} rất mong ${v.g} về chung vui cùng ${v.x} nhé 🥰\n${v.X} trân trọng cảm ơn ${v.g} ${v.c}`,
+      v => v.le
+        ? `Ngày vui của ${v.x} sắp đến. Vì ở xa nên ${v.x} xin phép gửi ${v.g} tấm thiệp online thay cho thiệp tay, kính mời ${v.g} đến chung vui cùng ${v.x} và gia đình.\n${v.X} rất mong được đón ${v.g} ${v.c}`
+        : `Ngày vui của ${v.x} sắp đến rồi 💍 Vì ở xa nên ${v.x} xin phép gửi ${v.g} tấm thiệp online thay cho thiệp tay. ${v.X} trân trọng mời ${v.g} đến chung vui cùng ${v.x} và gia đình nhé 🥰\nCó ${v.g} đến dự, ${v.x} vui lắm luôn ${v.c}` ],
+    giay: [
+      v => `${v.X} gửi thêm ${v.g} thiệp online để ${v.g} tiện xem giờ và đường đi${v.nhe}${v.e('🗺️')} ${v.X} ${v.moi} ${v.g} đến chung vui cùng ${v.x}${v.e('🥰')}\nSự có mặt của ${v.g} là niềm vui rất lớn với ${v.x} và gia đình ${v.c}`,
+      v => v.le
+        ? `${v.X} đã gửi ${v.g} thiệp giấy, nay xin gửi thêm bản online để ${v.g} tiện xem giờ và đường đi. ${v.X} kính mời ${v.g} đến chung vui cùng ${v.x} và gia đình.\n${v.X} rất trân trọng sự có mặt của ${v.g} ${v.c}`
+        : `Thiệp giấy ${v.x} gửi ${v.g} rồi, còn đây là bản online để ${v.g} lưu trong điện thoại cho tiện nhé 📱 Mở ra là có giờ giấc và chỉ đường đầy đủ. Rất mong ${v.g} đến chung vui cùng ${v.x} 🥰\n${v.X} rất trân trọng sự có mặt của ${v.g} ${v.c}`,
+      v => v.le
+        ? `${v.X} xin gửi thêm ${v.g} thiệp online, phòng khi thiệp giấy thất lạc thì ${v.g} vẫn xem được giờ và đường đi. ${v.X} rất mong được đón ${v.g} trong ngày vui của ${v.x}.\n${v.X} cảm ơn ${v.g} đã luôn thương ${v.x} ${v.c}`
+        : `Gửi ${v.g} thêm tấm thiệp online, lỡ thiệp giấy có thất lạc thì ${v.g} vẫn xem được giờ và đường đi nhé 🗺️ ${v.X} rất mong được đón ${v.g} trong ngày vui của ${v.x} 🥰\nCảm ơn ${v.g} đã luôn quan tâm ${v.x} ${v.c}` ],
+    bao: [
+      v => `${v.X} có tin vui muốn ${v.le ? 'báo' : 'khoe'} với ${v.g}: ${v.khi} ${v.x} cưới rồi${v.e('💍')} Bố mẹ ${v.x} có tổ chức tiệc mừng cưới, ${v.x} xin phép gửi thiệp online, ${v.moi} ${v.g} đến chung vui cùng ${v.x}${v.nhe}${v.e('🥰')}\nSự có mặt của ${v.g} là niềm vui rất lớn với ${v.x} và gia đình ${v.c}`,
+      v => v.le
+        ? `${v.X} xin báo tin vui với ${v.g}: ${v.khi} ${v.x} lập gia đình. Bố mẹ ${v.x} tổ chức tiệc mừng cưới, ${v.x} kính mời ${v.g} đến dự và chung vui cùng gia đình ${v.x}.\n${v.X} rất mong được đón ${v.g} ${v.c}`
+        : `${v.G} ơi, ${v.x} sắp cưới rồi 💍 ${v.Khi} bố mẹ ${v.x} tổ chức tiệc mừng cưới, ${v.x} trân trọng mời ${v.g} đến chung vui cùng ${v.x} nhé 🥰\n${v.X} rất mong được đón ${v.g} hôm ấy ${v.c}`,
+      v => v.le
+        ? `${v.X} xin báo tin vui: ${v.khi} ${v.x} cưới. Bố mẹ ${v.x} tổ chức tiệc mừng cưới, ${v.x} kính mời ${v.g} đến dự cỗ cưới, chung vui cùng gia đình ${v.x}.\n${v.X} xin cảm ơn ${v.g} ${v.c}`
+        : `Sau bao năm, ${v.x} cũng chốt đơn rồi ${v.g} ơi 💍 ${v.Khi} bố mẹ ${v.x} tổ chức tiệc mừng cưới, ${v.x} trân trọng mời ${v.g} đến ăn cỗ, chung vui cùng ${v.x} nhé 🥰\nCảm ơn ${v.g} nhiều nhé ${v.c}` ],
+    truoc: [
+      v => `Sắp tới bố mẹ ${v.x} có tổ chức tiệc mừng cưới cho ${v.x}${v.e('💍')} ${v.X} xin phép gửi ${v.g} thiệp online trước, thiệp giấy ${v.x} sẽ gửi tận tay sau. ${v.X} ${v.moi} ${v.g} đến chung vui cùng ${v.x}${v.nhe}${v.e('🥰')}\nSự có mặt của ${v.g} là niềm vui rất lớn với ${v.x} và gia đình ${v.c}`,
+      v => v.le
+        ? `${v.X} xin gửi ${v.g} thiệp online trước để ${v.g} tiện sắp xếp thời gian. Thiệp giấy ${v.x} sẽ mang đến tận tay ${v.g} sau. ${v.X} kính mời ${v.g} đến chung vui cùng ${v.x} và gia đình.\n${v.X} xin cảm ơn ${v.g} ${v.c}`
+        : `${v.X} gửi ${v.g} thiệp online trước để ${v.g} tiện sắp xếp thời gian nhé 📅 Thiệp giấy ${v.x} sẽ đưa tận tay ${v.g} sau. ${v.X} trân trọng mời ${v.g} đến chung vui cùng ${v.x} và gia đình 🥰\n${v.X} cảm ơn ${v.g} nhiều ${v.c}`,
+      v => v.le
+        ? `Ngày cưới của ${v.x} sắp đến. ${v.X} xin gửi trước thiệp online để ${v.g} tiện thu xếp, thiệp giấy ${v.x} sẽ mang đến tận tay ${v.g} sau. ${v.X} kính mời ${v.g} đến chung vui cùng ${v.x} và gia đình.\n${v.X} rất mong được đón ${v.g} ${v.c}`
+        : `Ngày cưới của ${v.x} sắp đến rồi 💍 Sợ ${v.g} kín lịch nên ${v.x} gửi trước thiệp online để ${v.g} giữ giúp ${v.x} một buổi nhé 📅 Thiệp giấy ${v.x} sẽ gửi tận tay sau. Rất mong ${v.g} đến chung vui cùng ${v.x} 🥰\nSự có mặt của ${v.g} là niềm vui rất lớn với ${v.x} ${v.c}` ] };
+  let cachNoi = 0;
+  const kbChon = () => document.querySelector('input[name=kb]:checked').value;
+  // tu cach xung tren thiep (so nhieu) ra cach xung trong tin nhan (1 nguoi)
+  const tinTu = xung => { const w = xung.toLocaleLowerCase('vi').split(' '), ac = vai === 'trai' ? 'anh' : 'chị';
+    if (xung === 'chúng mình') return 'tớ';
+    if (['chúng', 'tụi', 'bọn'].includes(w[0])) w.shift();
+    const d = w[0] || ''; return d === 'em' || d === 'cháu' || d === 'tớ' || d === 'mình' ? d : d === 'anh' || d === 'chị' ? ac : 'mình'; };
+  const taoLoi = (ten, x, link) => { const n = NGAY[vai || 'gai'], le = x === 'cháu';
+    const g = goiLai(ten);
+    // e(icon): ban be thi chen icon, nguoi lon thi thay bang dau cham (han che icon)
+    const v = { x, X: hoa(x), g, G: hoa(g), khi: n.khi, Khi: hoa(n.khi), le, moi: le ? 'kính mời' : 'trân trọng mời', nhe: le ? '' : ' nhé',
+      e: icon => le ? '.' : ' ' + icon, c: le ? '🌸' : '💕' };
+    return (le ? 'Kính gửi ' : 'Thân gửi ') + giua(ten) + ',\n' + KB[kbChon()][cachNoi](v)
+      + '\n🥂 Tiệc mừng: ' + n.gio + '\n📍 Địa điểm: ' + n.noi + '\n💌 Thiệp mời: ' + link; };
 
   // ---- mot link ----
   const xungChon = () => document.querySelector('input[name=xung]:checked').value;
+  // tra ve [chu hien tren thiep, gia tri &xung= trong link ('' = de thiep tu doan)]
+  const xungCuaForm = tu => { const c = xungChon();
+    if (c === 'khac') { const g = xungGo($('xungKhac').value); return g ? [g, g] : [CHU[tu], '']; }
+    const k = c || tu; return [CHU[k], k !== tu ? k : '']; };
+  // o loi nhan cao vua chu, khong phai cuon trong o
+  const caoVua = () => { const t = $('loiNhan'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
   function ve(){
     const raw = gon($('ten').value);
     const ten = raw ? vietHoa(raw) : 'Bạn';
-    const tu = xungTheoTen(ten), chon = xungChon();
-    const xung = chon || tu;
+    const tu = xungTheoTen(ten);
+    const [xung, ma] = xungCuaForm(tu);
+    $('xemKg').textContent = xung === 'chúng cháu' ? 'Kính gửi' : 'Thân gửi';
     $('xemTen').textContent = ten;
-    $('xemXung').textContent = CHU[xung];
+    $('xemXung').textContent = xung;
     $('xemGiua').textContent = giua(ten);
-    // chi ghi &xung= khi chi chon khac voi thiep tu doan, cho link ngan
-    const link = raw ? taoLink(raw, chon && chon !== tu ? chon : '') : goc;
+    // chi ghi &xung= khi khac voi thiep tu doan, cho link ngan
+    const link = raw ? taoLink(raw, ma) : goc;
     $('link').textContent = link; $('moThu').href = link;
+    // o "trong tin nhan ban xung": tu chon theo thiep, tru khi nguoi dung da tu doi (go ten moi thi tu chon lai)
+    const ac = vai === 'trai' ? 'anh' : 'chị', s = $('xungTin');
+    if (s.dataset.ac !== ac) { const cu = s.value; s.innerHTML = ''; ['tớ', 'mình', 'em', ac, 'cháu'].forEach(k => s.add(new Option(k, k))); s.dataset.ac = ac; if (cu && cu !== 'anh' && cu !== 'chị') s.value = cu; }
+    if (!tinTay) s.value = tinTu(xung);
+    $('loiNhan').value = taoLoi(ten, s.value, link); caoVua();
+    $('doiLoi').textContent = 'Đổi cách nói · ' + (cachNoi + 1) + '/3';
     document.querySelector('input[name=xung][value=""]').parentElement.lastChild.textContent = ' Tự đoán: ' + CHU[tu];
     $('bao').textContent = '';
   }
-  $('ten').addEventListener('input', ve);
-  document.querySelectorAll('input[name=xung]').forEach(r => r.addEventListener('change', ve));
-  $('chep').addEventListener('click', () => { if (!vai) { $('bao').textContent = 'Bạn chọn mình là cô dâu hay chú rể ở trên trước nhé.'; return; }
-    if (!gon($('ten').value)) { $('bao').textContent = 'Bạn gõ tên khách trước nhé.'; $('ten').focus(); return; }
-    chep($('link').textContent, $('bao'), 'Đã chép link cho ' + vietHoa(gon($('ten').value)) + '.'); });
+  let tinTay = false;
+  $('ten').addEventListener('input', () => { tinTay = false; ve(); });
+  $('xungTin').addEventListener('change', () => { tinTay = true; ve(); });
+  $('loiNhan').addEventListener('input', caoVua); addEventListener('resize', caoVua);
+  document.querySelectorAll('input[name=kb]').forEach(r => r.addEventListener('change', () => { cachNoi = 0; ve(); }));
+  $('doiLoi').addEventListener('click', () => { cachNoi = (cachNoi + 1) % 3; ve(); });
+  document.querySelectorAll('input[name=xung]').forEach(r => r.addEventListener('change', () => { tinTay = false; ve(); }));
+  // go vao o Khac thi tu chon Khac
+  $('xungKhac').addEventListener('input', () => { document.querySelector('input[name=xung][value=khac]').checked = true; tinTay = false; ve(); });
+  const sanSang = () => { if (!vai) { $('bao').textContent = 'Bạn chọn mình là cô dâu hay chú rể ở trên trước nhé.'; return false; }
+    if (!gon($('ten').value)) { $('bao').textContent = 'Bạn gõ tên khách trước nhé.'; $('ten').focus(); return false; } return true; };
+  $('chep').addEventListener('click', () => { if (sanSang()) chep($('link').textContent, $('bao'), 'Đã chép link cho ' + vietHoa(gon($('ten').value)) + '.'); });
+  $('chepLoi').addEventListener('click', () => { if (sanSang()) chep($('loiNhan').value, $('bao'), 'Đã chép lời nhắn kèm link cho ' + vietHoa(gon($('ten').value)) + '.'); });
   // ---- nhieu link ----
   const tb = $('bang').tBodies[0];
   function veHang(raw){
     const ten = vietHoa(raw), tu = xungTheoTen(ten);
     const tr = document.createElement('tr');
-    tr.innerHTML = '<td class="ten-o"></td><td><select aria-label="Xưng hô"></select></td><td><button type="button" class="phu">Chép</button></td>';
+    tr.innerHTML = '<td class="ten-o"></td><td><select aria-label="Xưng hô"></select></td><td><div class="hai"><button type="button">Lời nhắn</button><button type="button" class="phu">Link</button></div></td>';
     tr.cells[0].textContent = ten;
     const s = tr.querySelector('select');
-    ['minh', 'em', 'chau'].forEach(k => { const o = new Option(CHU[k], k); if (k === tu) o.selected = true; s.add(o); });
+    ['minh', 'em', 'anhchi', 'chau'].forEach(k => { const o = new Option(CHU[k], k); if (k === tu) o.selected = true; s.add(o); });
     tr.link = () => taoLink(raw, s.value !== tu ? s.value : '');
-    tr.querySelector('button').addEventListener('click', () => chep(tr.link(), $('baoNhieu'), 'Đã chép link cho ' + ten + '.'));
+    const [nLoi, nLink] = tr.querySelectorAll('button');
+    nLoi.addEventListener('click', () => chep(taoLoi(ten, tinTu(CHU[s.value]), tr.link()), $('baoNhieu'), 'Đã chép lời nhắn kèm link cho ' + ten + ' (kiểu: ' + document.querySelector('input[name=kb]:checked').parentElement.textContent.trim() + ', cách nói ' + (cachNoi + 1) + ').'));
+    nLink.addEventListener('click', () => chep(tr.link(), $('baoNhieu'), 'Đã chép link cho ' + ten + '.'));
     tb.appendChild(tr);
   }
   // doi co dau / chu re thi bang nhieu link tao lai theo link moi
