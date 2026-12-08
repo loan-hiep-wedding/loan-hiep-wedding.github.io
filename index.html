@@ -53,7 +53,12 @@ body{background:linear-gradient(rgba(245,240,232,.62),rgba(245,240,232,.62)),var
 #mo.mo-nap #nap{transform:perspective(1100px) rotateX(178deg)}
 #mo.lat #nap{z-index:1}
 #mo.rut #thiep{transform:translateY(var(--len))}
-#mo.rut #pb{transform:translateY(var(--xuong))}
+#mo.rut #pb{transform:translate(var(--ngang,0px),var(--xuong))}
+/* dien thoai xoay ngang: chu nua trai, phong bi nua phai */
+#mo.ngang .tieu-de,#mo.ngang #goiY{right:50%}
+#mo.ngang .kinh-gui{left:3%;right:53%}
+#mo.ngang .tieu-de .ten{font-size:min(7vw,54px)}
+#mo.ngang .kinh-gui .tk{font-size:min(4.4vw,29px)}
 
 /* chu in tren thiep: muc ngam vao giay */
 .chu-thiep{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;mix-blend-mode:multiply;padding:var(--dem,30px) 5% 0}
@@ -63,7 +68,7 @@ body{background:linear-gradient(rgba(245,240,232,.62),rgba(245,240,232,.62)),var
 .chu-thiep .toi{font-family:var(--g);font-style:italic;font-size:14px;line-height:1.6;color:#6B4A44;margin-top:7px}
 /* co dau | chu re: hang tren la vai, hang duoi la ten */
 .chu-thiep .doi{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:3px;row-gap:8px;align-items:center;width:100%;margin-top:16px}
-.chu-thiep .vai{font-family:var(--g);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#8C5A55;line-height:1}
+.chu-thiep .vai{font-family:var(--g);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8C5A55;line-height:1}
 .chu-thiep .va{font-family:var(--s);font-size:20px;line-height:1;color:#8C5A55}
 .chu-thiep .nho{font-family:var(--g);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#6B4A44}
 .chu-thiep .ten{font-size:min(6.6vw,25px);line-height:1.15;margin:0;color:#5E1423;letter-spacing:0;word-spacing:.04em}
@@ -141,7 +146,7 @@ body.pa2 #p-std{padding:4px 20px 14px}
 .anh-in::after{content:"";position:absolute;inset:5px;border:.5px solid rgba(140,90,85,.6);pointer-events:none}
 .anh-in img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%}
 #p-bia .ten{position:relative;margin-top:-34px;font-size:min(15.5vw,62px)}
-.cuon-xuong{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px}
+.cuon-xuong{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px}
 .cuon-xuong i{display:block;width:1px;height:30px;background:var(--ke);transform-origin:top;animation:troi 2.6s ease-in-out infinite}
 @keyframes troi{0%{transform:scaleY(0);opacity:0}45%{transform:scaleY(1);opacity:1}100%{transform:translateY(12px);opacity:0}}
 /* 02 loi ngo: thu tinh cam, khong co "Tran trong kinh moi" */
@@ -197,7 +202,7 @@ body.pa2 #p-std{padding:4px 20px 14px}
 .moc.dao{grid-template-columns:minmax(0,1fr) 96px;text-align:right}
 .moc.dao .bieu{order:2}
 .moc .bieu{width:84px;height:84px;object-fit:contain;justify-self:center}
-.moc .nhan-chinh{font-family:var(--g);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:rgba(246,238,226,.85)}
+.moc .nhan-chinh{font-family:var(--g);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(246,238,226,.85)}
 .moc .gio{font:400 30px/1.15 var(--p);color:#F6EEE2;letter-spacing:.02em}
 .moc.chinh .gio{font-weight:500}
 .moc .le{font-family:var(--g);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,238,226,.92);margin-top:2px}
@@ -221,7 +226,7 @@ body.pa2 #p-std{padding:4px 20px 14px}
 .chu-thich li b{font:400 11px/1 var(--p);font-style:normal;color:var(--ruou);letter-spacing:.08em}
 .trich{font-family:var(--g);font-style:italic;font-size:15.5px;line-height:1.5;color:var(--ruou);text-align:left;padding:2px 2px 0}
 .tap-chi .lech{margin-top:18px}
-#p-chuyen .goi-y-anh{margin-top:22px;font-size:10px}
+#p-chuyen .goi-y-anh{margin-top:22px;font-size:11px}
 /* khung anh trai tim duoi Our story (08/12 toi): luoi 12 cot nua o, 7 hang; than tron, duoi 1 o */
 .tim{display:grid;width:100%;max-width:340px;margin:4px auto 0;aspect-ratio:1/1;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));gap:3px}
 .tim img{display:block;width:100%;height:100%;object-fit:cover;box-shadow:0 1px 2px rgba(69,18,26,.12)}
@@ -259,7 +264,7 @@ textarea.o-nhap{resize:none;font-style:italic}
 .dem-nguoc{display:flex;justify-content:space-between;align-items:stretch;max-width:300px;margin:12px auto 0}
 .dem-nguoc div{flex:1}
 .dem-nguoc b{display:block;font:400 34px/1.1 var(--p);color:#F6EEE2}
-.dem-nguoc span{display:block;font-family:var(--g);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,238,226,.8);margin-top:3px}
+.dem-nguoc span{display:block;font-family:var(--g);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,238,226,.8);margin-top:3px}
 .dem-nguoc i{width:.6px;background:rgba(246,238,226,.42)}
 .vom-cam-on{width:min(50%,180px);margin:34px auto 0}
 .vom-cam-on .vom-vien{border-color:rgba(246,238,226,.7)}
@@ -267,7 +272,7 @@ textarea.o-nhap{resize:none;font-style:italic}
 #p-cam-on .T5{color:rgba(246,238,226,.92);max-width:310px;margin:0 auto}
 #p-cam-on .T2{color:#F6EEE2;margin-top:26px}
 #p-cam-on .mono{display:block;width:48px;height:auto;margin:14px auto 0;opacity:.9}
-#p-cam-on .ky-cuoi{margin-top:10px;font-size:10px}
+#p-cam-on .ky-cuoi{margin-top:10px;font-size:11px}
 #p-cam-on .nut-vien{margin-top:30px;color:#F6EEE2;border-color:rgba(246,238,226,.8)}
 /* v6: loi moi dat trong khung do ruou hoa van kem (anh chi gui 08/12, da tach nen trang, keo ve mau #5E1423) */
 .khung-moi{position:relative;width:min(100%,336px);margin:0 auto;aspect-ratio:679/1045}
@@ -278,7 +283,7 @@ textarea.o-nhap{resize:none;font-style:italic}
 #p-std .chu-khung .T6{font-size:14px;line-height:1.5;color:rgba(246,238,226,.86)}
 #p-std .chu-khung .khach-to{font-size:25px;color:#F6EEE2;margin:2px 0}
 #p-std .chu-khung .doi{margin-top:12px;max-width:100%;column-gap:6px;row-gap:4px}
-#p-std .chu-khung .vai{font-size:9.5px;color:rgba(246,238,226,.72)}
+#p-std .chu-khung .vai{font-size:11px;color:rgba(246,238,226,.72)}
 #p-std .chu-khung .va{font-size:19px;color:rgba(246,238,226,.8)}
 #p-std .chu-khung .ten2{font-size:22px;color:#F6EEE2}
 #p-std .chu-khung .gio{font-size:14.5px;color:#F6EEE2;margin-top:14px}
@@ -293,11 +298,21 @@ textarea.o-nhap{resize:none;font-style:italic}
 .nen-do .de-muc::after{background:linear-gradient(270deg,rgba(246,238,226,0),rgba(246,238,226,.7))}
 .de-lon .phu-de{margin-top:10px}
 #mo.tinh,#mo.tinh *{transition:none!important;animation:none!important}
+/* nut tat/bat nhac: chi hien khi nhac da phat (sau cu cham mo thiep); khong ghi chu, chi bieu tuong not nhac */
+.nut-nhac{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:150;width:44px;height:44px;border-radius:50%;border:1px solid var(--ke);background:rgba(245,239,230,.9);color:var(--ruou);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(69,18,26,.14);-webkit-tap-highlight-color:transparent}
+.nut-nhac[hidden]{display:none}
+.nut-nhac svg{width:19px;height:19px}
+.nut-nhac .gach{opacity:0}
+.nut-nhac.tat .gach{opacity:1}
+.nut-nhac.tat .not{opacity:.45}
+.nut-nhac:focus-visible{outline:2px solid var(--ruou);outline-offset:2px}
 /* may bat giam chuyen dong: van chay man mo phong bi (khach tu cham moi chay, chi chot 08/12), chi tat chu hien dan khi cuon va hieu ung lap lai */
 @media (prefers-reduced-motion:reduce){ .hien-dan{opacity:1;transform:none;transition:none} .cuon-xuong i{animation:none} .sap svg{animation:none!important} }
 </style>
 </head>
 <body>
+<audio id="nhac" preload="auto" loop playsinline></audio>
+<button id="nutNhac" class="nut-nhac" type="button" aria-label="Tắt nhạc" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="not"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g><path class="gach" d="M3.5 3.5l17 17"/></svg></button>
 <!-- bo loc dung chung (khong de display:none vi bo loc se mat) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -654,11 +669,30 @@ textarea.o-nhap{resize:none;font-style:italic}
   let dangMo = false;
   function dung(){
     const W = innerWidth, H = innerHeight;
-    const ew = Math.round(Math.min(W*1.02, 640)), eh = Math.round(ew*0.64);
+    // man ngang thap (dien thoai xoay ngang): chu ben trai, phong bi ben phai; cham mo thi phong bi truot vao giua
+    const ngang = W > H*1.2 && H < 600;
+    const td = $('tieuDe'), kg = $('kinhGui'), gy = $('goiY');
+    mo.classList.toggle('ngang', ngang);
+    vuaTen();
+    const T = td.offsetHeight, K = kg.offsetHeight, G = gy.offsetHeight;
+    const g1 = Math.round(Math.max(24, H*0.035)), g2 = Math.round(Math.max(20, H*0.03)), gT = 22, le = Math.round(Math.max(12, H*0.02));
+    // be ngang phong bi: theo man hinh, nhung khong cao qua cho trong con lai,
+    // va tam thiep troi len (cao ~1,42 lan be ngang phong bi) phai lot trong man hinh
+    const ewMax = ngang ? Math.min(W*0.46, H*0.9/0.64) : Math.min(W*1.02, (H - 2*le - T - gT - g1 - K - g2 - G)/0.64);
+    const ew = Math.round(Math.max(160, Math.min(640, ewMax, (H - 36)/1.42))), eh = Math.round(ew*0.64);
     const tip = eh*0.7;                         // dinh nap
     const ld = ew*0.06, p = ld*0.92;            // dai ren
-    const yC = Math.round(H*0.5 - eh*0.5);      // vi tri phong bi luc dong (nhuong cho dong Kinh gui ben duoi)
-    Object.assign(pb.style, {left: Math.round((W-ew)/2)+'px', top: yC+'px', width: ew+'px', height: eh+'px'});
+    let yC = Math.round(H*0.5 - eh*0.5), xC = Math.round((W-ew)/2), yT, yK;   // vi tri phong bi luc dong
+    if (ngang){
+      xC = Math.round(W*0.5 + (W*0.5 - ew)/2);
+      yT = Math.round((H - (T + g2 + K + g2 + G))/2); yK = yT + T + g2;
+    } else {
+      yT = Math.max(24, yC - 150); yK = yC + eh + g1;
+      // man thap khong du cho: xep ca khoi chu + phong bi vao giua man, khoang cach gon lai
+      if (yT + T + 8 > yC || yK + K + g2 + G > H - le){
+        yT = Math.round(Math.max(le, (H - (T + gT + eh + g1 + K + g2 + G))/2)); yC = yT + T + gT; yK = yC + eh + g1; }
+    }
+    Object.assign(pb.style, {left: xC+'px', top: yC+'px', width: ew+'px', height: eh+'px'});
     ['lung','tui','nap'].forEach(id => Object.assign($(id).style, {width: ew+'px', height: eh+'px'}));
 
     // lung trong phong bi (thay khi mo nap)
@@ -693,8 +727,9 @@ textarea.o-nhap{resize:none;font-style:italic}
       return `
       <defs>${mauRen(id, p, ld)}
         <linearGradient id="sangNap${sang}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6E0" stop-opacity="${sang ? .09 : 0}"/><stop offset="1" stop-color="#000" stop-opacity="${sang ? .03 : .25}"/></linearGradient>
+        <clipPath id="catRen${sang}"><rect x="0" y="0" width="${ew}" height="${hN}"/></clipPath>
         <filter id="bongNap${sang}" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="${lat ? -2 : 2}" stdDeviation="2.4" flood-color="#14020A" flood-opacity=".55"/></filter></defs>
-      <g filter="url(#ren)"><g transform="${gl}">${renBang(id)}<g transform="translate(${ew},0) scale(-1,1)">${renBang(id)}</g></g></g>
+      <g clip-path="url(#catRen${sang})"><g filter="url(#ren)"><g transform="${gl}">${renBang(id)}<g transform="translate(${ew},0) scale(-1,1)">${renBang(id)}</g></g></g></g>
       <g filter="url(#bongNap${sang})"><g transform="${gl}"><g filter="url(#giayDo)"><path d="${napP}" fill="${mauNap}"/></g></g></g>
       <g transform="${gl}">
       <path d="${napP}" fill="url(#sangNap${sang})"/>
@@ -734,13 +769,13 @@ textarea.o-nhap{resize:none;font-style:italic}
     const yO = Math.round(H - eh - Math.max(18, H*0.03));
     const dayThiep = eh*0.56;                                      // day thiep van nam trong tui
     mo.style.setProperty('--xuong', (yO - yC) + 'px');
+    mo.style.setProperty('--ngang', (Math.round((W-ew)/2) - xC) + 'px');
     mo.style.setProperty('--len', (-(eh*0.1 + ch - dayThiep)) + 'px');
 
-    // chu tren va goi y duoi
-    $('tieuDe').style.top = Math.max(24, yC - 150) + 'px';
-    const yK = yC + eh + Math.max(24, H*0.035);
-    $('kinhGui').style.top = yK + 'px';
-    $('goiY').style.top = (yK + $('kinhGui').offsetHeight + Math.max(20, H*0.03)) + 'px';
+    // chu tren va goi y duoi (man ngang: ca 3 khoi chu xep o nua trai)
+    td.style.top = yT + 'px';
+    kg.style.top = yK + 'px';
+    gy.style.top = (yK + kg.offsetHeight + g2) + 'px';
   }
   dung(); addEventListener('resize', () => { if (!dangMo) dung(); });
   document.fonts && document.fonts.ready.then(() => { if (!dangMo) dung(); });
@@ -779,9 +814,20 @@ textarea.o-nhap{resize:none;font-style:italic}
     setTimeout(() => trang.classList.add('hien'), 80);   // du phong: tab an / trinh duyet nen khong chay rAF
     mo.classList.add('tan'); setTimeout(() => { mo.hidden = true; }, ngay ? 0 : 800);
   }
+  // ----- nhac nen (chi chot 08/12: chi doan cao trao). Trinh duyet dien thoai chi cho phat sau cu cham, nen bat ngay luc cham mo thiep.
+  // File da cat san doan cao trao, lam to dan o dau va nho dan o cuoi de lap lai em. Chua co file thi nut nhac khong hien.
+  const NHAC = 'nhac/golden-hour-ca-bai.mp3';   // JVKE - golden hour, phat tu dau bai den 3:31 (chi chot 08/12)
+  const nhac = $('nhac'), nutNhac = $('nutNhac');
+  let tatNhac = false;
+  nhac.src = NHAC;
+  function batNhac(){ if (tatNhac) return; const p = nhac.play(); if (p && p.then) p.then(() => { nutNhac.hidden = false; }, () => {}); else nutNhac.hidden = false; }
+  nutNhac.addEventListener('click', e => { e.stopPropagation(); tatNhac = !tatNhac; nutNhac.classList.toggle('tat', tatNhac);
+    nutNhac.setAttribute('aria-label', tatNhac ? 'Bật nhạc' : 'Tắt nhạc'); if (tatNhac) nhac.pause(); else nhac.play().catch(() => {}); });
+  // khach chuyen sang app khac thi tam dung, quay lai thi phat tiep (tru khi khach da tat)
+  document.addEventListener('visibilitychange', () => { if (nutNhac.hidden || tatNhac) return; if (document.hidden) nhac.pause(); else nhac.play().catch(() => {}); });
   function moThiep(){
     if (dangMo) return; dangMo = true;
-    // cho nay se bat nhac nen (cu cham cua khach cho phep trinh duyet phat nhac)
+    batNhac();                                                 // nhac vao ngay luc cham (cu cham cho phep trinh duyet phat nhac)
     // v6 (08/12): khong bo qua hieu ung khi may bat giam chuyen dong, vi day la phan chinh cua thiep va chi chay khi khach cham
     mo.classList.add('dang');                                  // 0.0s  sap an nhe, chu mo di
     // nhip ~3 giay (chi chot 08/12 toi: 5 giay hoi lau, cho tam 3 giay)
