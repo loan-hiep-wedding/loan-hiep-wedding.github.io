@@ -23,31 +23,31 @@ body{background:linear-gradient(rgba(245,240,232,.62),rgba(245,240,232,.62)),var
 .T6{font-family:var(--g);font-style:italic;font-size:15px;color:var(--phu)}
 .ten{font-family:var(--s);font-size:56px;line-height:1.1;letter-spacing:.03em;word-spacing:.12em;color:var(--ruou)}
 
-#mo{position:fixed;inset:0;overflow:hidden;cursor:pointer;transition:opacity 1s ease;
+#mo{position:fixed;inset:0;overflow:hidden;cursor:pointer;transition:opacity .7s ease;
   background:radial-gradient(120% 80% at 50% 45%, rgba(255,255,255,0) 55%, rgba(90,60,40,.16) 100%)}
 #mo.tan{opacity:0;pointer-events:none}
-.tieu-de{position:absolute;left:0;right:0;transition:opacity .6s ease}
+.tieu-de{position:absolute;left:0;right:0;transition:opacity .4s ease}
 .tieu-de .nho{font-family:var(--g);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--phu)}
 .tieu-de .ten{font-size:min(14vw,62px);margin:4px 0 2px}
 .tieu-de .ngay{font-family:var(--p);font-size:15px;letter-spacing:.2em;color:var(--ruou-dam)}
-#goiY{position:absolute;left:0;right:0;font-family:var(--sc);font-size:17px;letter-spacing:.08em;color:var(--ruou);transition:opacity .5s ease}
+#goiY{position:absolute;left:0;right:0;font-family:var(--sc);font-size:17px;letter-spacing:.08em;color:var(--ruou);transition:opacity .35s ease}
 /* Kinh gui + ten khach: duoi phong bi, truoc dong Cham de mo */
-.kinh-gui{position:absolute;left:7%;right:7%;transition:opacity .6s ease}
+.kinh-gui{position:absolute;left:7%;right:7%;transition:opacity .4s ease}
 .kinh-gui .kg{font-family:var(--g);font-style:italic;font-size:16px;color:var(--phu)}
 .kinh-gui .tk{font-family:var(--s);font-size:min(8vw,31px);line-height:1.2;letter-spacing:.02em;word-spacing:.1em;color:var(--ruou);width:100%;white-space:nowrap;margin-top:1px}
 #mo.dang .tieu-de,#mo.dang #goiY,#mo.dang .kinh-gui{opacity:0}
 
 /* phong bi */
-#pb{position:absolute;transition:transform 1.7s cubic-bezier(.45,.05,.25,1);
+#pb{position:absolute;transition:transform 1s cubic-bezier(.45,.05,.25,1);
   filter:drop-shadow(0 18px 22px rgba(60,20,20,.28)) drop-shadow(0 3px 5px rgba(60,20,20,.25))}
 #pb svg{position:absolute;left:0;top:0;overflow:visible}
 .lop{position:absolute;left:0;top:0}
 #lung{z-index:1}
 #khe{z-index:2;overflow:hidden}
-#thiep{position:absolute;transition:transform 1.95s cubic-bezier(.3,.1,.2,1);filter:drop-shadow(0 -2px 6px rgba(40,8,12,.22))}
+#thiep{position:absolute;transition:transform 1.15s cubic-bezier(.3,.1,.2,1);filter:drop-shadow(0 -2px 6px rgba(40,8,12,.22))}
 #tui{z-index:3}
 #nap{z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transform:perspective(1100px) rotateX(0deg);
-  transition:transform 1.25s cubic-bezier(.5,.05,.3,1)}
+  transition:transform .8s cubic-bezier(.5,.05,.3,1)}
 #nap .mat{position:absolute;left:0;top:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #nap .mat.trong{transform:rotateX(180deg)}
 #mo.mo-nap #nap{transform:perspective(1100px) rotateX(178deg)}
@@ -86,7 +86,7 @@ body.cuon{height:auto;overflow:visible}
 /* an thanh cuon (chi chi 08/12): van keo duoc bang tay, chuot, ban phim */
 html,body{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
-#trang{max-width:440px;margin:0 auto;opacity:0;transition:opacity 1.1s ease}
+#trang{max-width:440px;margin:0 auto;opacity:0;transition:opacity .7s ease}
 #trang.hien{opacity:1}
 .phan{position:relative;padding:40px 28px;text-align:center}
 /* chu: dong nhat voi thiep trong phong bi (chi da chot 08/12) */
@@ -777,18 +777,18 @@ textarea.o-nhap{resize:none;font-style:italic}
       setTimeout(() => { if (!document.querySelector('#p-thu .thay')) ds.forEach(e => e.classList.add('thay')); }, 1500); }
     requestAnimationFrame(() => trang.classList.add('hien'));
     setTimeout(() => trang.classList.add('hien'), 80);   // du phong: tab an / trinh duyet nen khong chay rAF
-    mo.classList.add('tan'); setTimeout(() => { mo.hidden = true; }, ngay ? 0 : 1100);
+    mo.classList.add('tan'); setTimeout(() => { mo.hidden = true; }, ngay ? 0 : 800);
   }
   function moThiep(){
     if (dangMo) return; dangMo = true;
     // cho nay se bat nhac nen (cu cham cua khach cho phep trinh duyet phat nhac)
     // v6 (08/12): khong bo qua hieu ung khi may bat giam chuyen dong, vi day la phan chinh cua thiep va chi chay khi khach cham
     mo.classList.add('dang');                                  // 0.0s  sap an nhe, chu mo di
-    // nhip cham ~6 giay (chi chon 08/12): moc cu x1.3, thiep dung lau hon de khach doc
-    setTimeout(() => mo.classList.add('mo-nap'), 400);         // 0.4s  nap lat len (1.25s)
-    setTimeout(() => mo.classList.add('lat'), 1000);           //       qua 90 do: nap xuong sau thiep
-    setTimeout(() => mo.classList.add('rut'), 1520);           // 1.5s  phong bi xuong, thiep troi len (1.95s)
-    setTimeout(() => hienTrang(), 5200);                        // v6: anh "Our wedding" troi len xong (3.5s) dung ~1.7s, mo dan 1.1s sang Loi ngo -> ~6.3s
+    // nhip ~3 giay (chi chot 08/12 toi: 5 giay hoi lau, cho tam 3 giay)
+    setTimeout(() => mo.classList.add('mo-nap'), 200);         // 0.2s  nap lat len (0.8s)
+    setTimeout(() => mo.classList.add('lat'), 600);            //       qua 90 do: nap xuong sau thiep
+    setTimeout(() => mo.classList.add('rut'), 850);            // 0.85s phong bi xuong (1s), thiep troi len (1.15s)
+    setTimeout(() => hienTrang(), 2500);                        // anh "Our wedding" len xong ~2s, dung ~0.5s, mo dan 0.7s sang Loi ngo -> ~3.2s
   }
   // ----- v6: chi duong (chi diem co toa do moi hien link) -----
   document.querySelectorAll('.chi-duong').forEach(a => { const t = a.dataset.toaDo;
@@ -838,7 +838,7 @@ textarea.o-nhap{resize:none;font-style:italic}
   if (q.get('trang') === '1') { dangMo = true; document.body.classList.add('tinh-trang'); hienTrang(true); }       // xem thang trang (chup kiem tra)
   const b = +q.get('buoc');
   if (b) { dangMo = true; mo.classList.add('tinh','dang'); if (b>=2) mo.classList.add('mo-nap','lat'); if (b>=3) mo.classList.add('rut'); }
-  else if (q.get('tu') === '1' && !dangMo) setTimeout(moThiep, 1200);   // trang duyet: nut xem lai hieu ung tu mo, khong can cham
+  else if (q.get('tu') === '1' && !dangMo) setTimeout(moThiep, 600);   // trang duyet: nut xem lai hieu ung tu mo, khong can cham
 })();
 </script>
 </body>
