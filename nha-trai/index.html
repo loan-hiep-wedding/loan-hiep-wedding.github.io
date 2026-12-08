@@ -195,7 +195,7 @@ body.pa2 #p-std{padding:4px 20px 14px}
 .k-no .anh img{display:block;width:100%;height:100%;object-fit:cover}
 .k-no svg{position:absolute;inset:0;overflow:visible}
 /* 09/12: so dung thang hang (lining), tranh so 6, 8 cao vong len kieu so co cua Playfair / EB Garamond */
-body,input,button,textarea{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+body,body *{font-variant-numeric:lining-nums!important} /* !important vi nhieu cho dung font: tat (shorthand) se dat lai ve so co */
 /* cuoi trang */
 .cuoi{padding:24px 28px 56px;text-align:center}
 .nut-vien{font-family:var(--g);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#5E1423;background:none;border:1px solid var(--ruou);padding:12px 22px;cursor:pointer}
